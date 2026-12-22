@@ -4,8 +4,6 @@ import { useState, useEffect, useRef } from "react";
 import {
   ArrowRight,
   MapPin,
-  Phone,
-  Mail,
   Menu,
   X,
   Calendar,
@@ -646,6 +644,18 @@ export default function HotelPage() {
   return (
     <main className="min-h-screen bg-cream">
       {/* ============================================
+          DEMO NOTICE (in the page flow, below the fixed header)
+      ============================================ */}
+      <div className="pt-16 sm:pt-20">
+        <p
+          id="demo-notice"
+          className="py-4 px-4 sm:px-6 lg:px-8 bg-charcoal text-white text-sm sm:text-base sm:text-center font-medium leading-relaxed"
+        >
+          Dit hotel bestaat niet. Je kunt hier dus niet reserveren. TechSolutionsUtrecht heeft deze demowebsite gemaakt met voorbeeldgegevens.
+        </p>
+      </div>
+
+      {/* ============================================
           HEADER
       ============================================ */}
       <header
@@ -755,7 +765,7 @@ export default function HotelPage() {
       {/* ============================================
           HERO SECTION
       ============================================ */}
-      <section className="relative min-h-screen flex items-end pb-16 sm:pb-24">
+      <section className="relative min-h-[calc(100vh-11rem)] sm:min-h-[calc(100vh-9rem)] flex items-end pb-16 sm:pb-24">
         {/* Background Image Placeholder */}
         {/* Replace with local optimized WebP/JPG images */}
         <div className="absolute inset-0 -z-10">
@@ -1141,16 +1151,7 @@ export default function HotelPage() {
                 weekendje weg of een zakenreis.
               </p>
 
-              <div className="space-y-4 mb-8">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-teal/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-5 h-5 text-teal" />
-                  </div>
-                  <div>
-                    <p className="font-medium">Adres</p>
-                    <p className="text-charcoal/70">Utrecht 3553 CW</p>
-                  </div>
-                </div>
+              <div className="space-y-4">
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 bg-teal/10 rounded-full flex items-center justify-center flex-shrink-0">
                     <Clock className="w-5 h-5 text-teal" />
@@ -1163,15 +1164,6 @@ export default function HotelPage() {
                   </div>
                 </div>
               </div>
-
-              <a
-                href="https://maps.google.com/?q=Utrecht+3553+CW"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-teal font-medium hover:gap-4 transition-all cursor-key"
-              >
-                Open in Google Maps <ArrowRight className="w-4 h-4" />
-              </a>
             </div>
           </div>
         </div>
@@ -1195,84 +1187,87 @@ export default function HotelPage() {
 
           {/* Editorial Form */}
           <div className="bg-white border-4 border-teal p-6 sm:p-10 lg:p-12 shadow-editorial">
-            <form className="space-y-8">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {/* Check-in */}
-                <div className="space-y-2">
-                  <label className="block text-sm font-medium text-charcoal/70">
-                    Check-in
-                  </label>
-                  <div className="relative">
-                    <input
-                      type="date"
-                      className="w-full px-4 py-4 bg-cream border-2 border-gray-200 rounded-lg focus:border-teal focus:outline-none transition-colors cursor-key min-h-[56px]"
-                    />
-                    <Calendar className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-teal pointer-events-none" />
+            {/* Demo: the form is switched off, nothing can be filled in or sent */}
+            <form>
+              <fieldset disabled aria-describedby="demo-notice" className="min-w-0 space-y-8 opacity-60">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  {/* Check-in */}
+                  <div className="space-y-2">
+                    <label className="block text-sm font-medium text-charcoal/70">
+                      Check-in
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="date"
+                        className="w-full px-4 py-4 bg-cream border-2 border-gray-200 rounded-lg focus:border-teal focus:outline-none transition-colors cursor-key min-h-[56px]"
+                      />
+                      <Calendar className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-teal pointer-events-none" />
+                    </div>
+                  </div>
+
+                  {/* Check-out */}
+                  <div className="space-y-2">
+                    <label className="block text-sm font-medium text-charcoal/70">
+                      Check-out
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="date"
+                        className="w-full px-4 py-4 bg-cream border-2 border-gray-200 rounded-lg focus:border-teal focus:outline-none transition-colors cursor-key min-h-[56px]"
+                      />
+                      <Calendar className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-teal pointer-events-none" />
+                    </div>
                   </div>
                 </div>
 
-                {/* Check-out */}
-                <div className="space-y-2">
-                  <label className="block text-sm font-medium text-charcoal/70">
-                    Check-out
-                  </label>
-                  <div className="relative">
-                    <input
-                      type="date"
-                      className="w-full px-4 py-4 bg-cream border-2 border-gray-200 rounded-lg focus:border-teal focus:outline-none transition-colors cursor-key min-h-[56px]"
-                    />
-                    <Calendar className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-teal pointer-events-none" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  {/* Guests */}
+                  <div className="space-y-2">
+                    <label className="block text-sm font-medium text-charcoal/70">
+                      Gasten
+                    </label>
+                    <div className="relative">
+                      <select className="w-full px-4 py-4 bg-cream border-2 border-gray-200 rounded-lg focus:border-teal focus:outline-none transition-colors cursor-key min-h-[56px] appearance-none">
+                        <option>1 gast</option>
+                        <option>2 gasten</option>
+                        <option>3 gasten</option>
+                        <option>4 gasten</option>
+                      </select>
+                      <Users className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-teal pointer-events-none" />
+                    </div>
+                  </div>
+
+                  {/* Room Type */}
+                  <div className="space-y-2">
+                    <label className="block text-sm font-medium text-charcoal/70">
+                      Kamertype
+                    </label>
+                    <div className="relative">
+                      <select className="w-full px-4 py-4 bg-cream border-2 border-gray-200 rounded-lg focus:border-teal focus:outline-none transition-colors cursor-key min-h-[56px] appearance-none">
+                        <option>Alle kamers</option>
+                        <option>Suite Canal View</option>
+                        <option>Deluxe Kamer</option>
+                        <option>Superior Kamer</option>
+                      </select>
+                      <Key className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-teal pointer-events-none" />
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {/* Guests */}
-                <div className="space-y-2">
-                  <label className="block text-sm font-medium text-charcoal/70">
-                    Gasten
-                  </label>
-                  <div className="relative">
-                    <select className="w-full px-4 py-4 bg-cream border-2 border-gray-200 rounded-lg focus:border-teal focus:outline-none transition-colors cursor-key min-h-[56px] appearance-none">
-                      <option>1 gast</option>
-                      <option>2 gasten</option>
-                      <option>3 gasten</option>
-                      <option>4 gasten</option>
-                    </select>
-                    <Users className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-teal pointer-events-none" />
-                  </div>
-                </div>
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  className="w-full py-4 sm:py-5 bg-teal text-white rounded-full text-base sm:text-lg font-medium cursor-not-allowed flex items-center justify-center gap-3 min-h-[56px]"
+                >
+                  <Key className="w-5 h-5" />
+                  Beschikbaarheid checken
+                  <ChevronRight className="w-5 h-5" />
+                </button>
 
-                {/* Room Type */}
-                <div className="space-y-2">
-                  <label className="block text-sm font-medium text-charcoal/70">
-                    Kamertype
-                  </label>
-                  <div className="relative">
-                    <select className="w-full px-4 py-4 bg-cream border-2 border-gray-200 rounded-lg focus:border-teal focus:outline-none transition-colors cursor-key min-h-[56px] appearance-none">
-                      <option>Alle kamers</option>
-                      <option>Suite Canal View</option>
-                      <option>Deluxe Kamer</option>
-                      <option>Superior Kamer</option>
-                    </select>
-                    <Key className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-teal pointer-events-none" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                className="w-full py-4 sm:py-5 bg-teal text-white rounded-full text-base sm:text-lg font-medium hover:bg-teal-dark transition-all cursor-key flex items-center justify-center gap-3 min-h-[56px]"
-              >
-                <Key className="w-5 h-5" />
-                Beschikbaarheid checken
-                <ChevronRight className="w-5 h-5" />
-              </button>
-
-              <p className="text-center text-xs sm:text-sm text-charcoal/50">
-                Geen creditcard nodig • Gratis annuleren tot 24u voor aankomst
-              </p>
+                <p className="text-center text-xs sm:text-sm text-charcoal/50">
+                  Geen creditcard nodig • Gratis annuleren tot 24u voor aankomst
+                </p>
+              </fieldset>
             </form>
           </div>
         </div>
@@ -1281,34 +1276,18 @@ export default function HotelPage() {
       {/* ============================================
           FOOTER
       ============================================ */}
-      <footer className="bg-charcoal text-white py-12 sm:py-16 border-t-[6px] border-teal">
+      <footer className="bg-charcoal text-white pt-12 sm:pt-16 pb-28 sm:pb-32 border-t-[6px] border-teal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
             {/* Brand */}
             <div className="lg:col-span-2">
               <h3 className="font-serif text-2xl sm:text-3xl mb-4">
                 Hotel Demo <span className="italic text-teal">Utrecht</span>
               </h3>
-              <p className="text-white/60 leading-relaxed max-w-md mb-6">
+              <p className="text-white/60 leading-relaxed max-w-md">
                 Een boutique hotel ervaring in het hart van Utrecht. Ontworpen met
                 aandacht voor detail en een passie voor gastvrijheid.
               </p>
-              <div className="flex flex-wrap gap-4">
-                <a
-                  href="tel:+31623434286"
-                  className="flex items-center gap-2 text-sm text-white/80 hover:text-teal transition-colors min-h-[48px] px-3 py-2"
-                >
-                  <Phone className="w-4 h-4" />
-                  +31 6 23434286
-                </a>
-                <a
-                  href="mailto:info@techsolutionsutrecht.nl"
-                  className="flex items-center gap-2 text-sm text-white/80 hover:text-teal transition-colors min-h-[48px] px-3 py-2"
-                >
-                  <Mail className="w-4 h-4" />
-                  info@techsolutionsutrecht.nl
-                </a>
-              </div>
             </div>
 
             {/* Quick Links */}
@@ -1326,34 +1305,15 @@ export default function HotelPage() {
                 ))}
               </nav>
             </div>
-
-            {/* Contact Info */}
-            <div>
-              <h4 className="font-medium mb-4 text-teal">Contact</h4>
-              <div className="space-y-2 text-sm text-white/60">
-                <p>Utrecht 3553 CW</p>
-                <p>KvK: 99202301</p>
-                <p>
-                  <a
-                    href="https://techsolutionsutrecht.nl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white transition-colors"
-                  >
-                    techsolutiosutrecht.nl
-                  </a>
-                </p>
-              </div>
-            </div>
           </div>
 
           {/* Legal */}
           <div className="mt-12 pt-8 border-t border-white/10">
-            <p className="text-xs text-white/40 leading-relaxed max-w-3xl">
-              Deze website is een demonstratieversie. Alle intellectuele eigendomsrechten
-              en inhoud behoren toe aan TechSolutionsUtrecht. Adres: Utrecht 3553 CW.
-              Tel: +31 6 23434286. Email: info@techsolutionsutrecht.nl. KvK: 99202301.
-              Site: techsolutiosutrecht.nl
+            <p className="text-sm text-white/80 leading-relaxed max-w-3xl">
+              Website gemaakt door TechSolutionsUtrecht. Wil je ook zo'n website? Bel{' '}
+              <a href="tel:+31625518708" className="text-white underline underline-offset-4 hover:text-white/70 transition-colors whitespace-nowrap">06 25518708</a>{' '}
+              of kijk op{' '}
+              <a href="https://techsolutionsutrecht.nl" target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4 hover:text-white/70 transition-colors">techsolutionsutrecht.nl</a>.
             </p>
           </div>
         </div>

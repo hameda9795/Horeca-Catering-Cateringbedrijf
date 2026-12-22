@@ -3,9 +3,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { 
   ArrowRight, 
-  Phone, 
-  Mail, 
-  MapPin, 
   Clock, 
   User, 
   Lock, 
@@ -747,6 +744,18 @@ export default function EetcafePage() {
       />
 
       {/* ============================================
+          DEMO NOTICE (in the page flow, below the fixed header)
+      ============================================ */}
+      <div className="pt-32 min-[360px]:pt-24 md:pt-[120px] lg:pt-[84px]">
+        <p
+          id="demo-notice"
+          className="py-4 pl-4 pr-24 md:px-28 bg-eetcafe-charcoal text-white text-sm md:text-base md:text-center font-medium leading-relaxed"
+        >
+          Dit eetcafé bestaat niet. Je kunt hier dus niet reserveren. TechSolutionsUtrecht heeft deze demowebsite gemaakt met voorbeeldgegevens.
+        </p>
+      </div>
+
+      {/* ============================================
           HEADER
       ============================================ */}
       <header 
@@ -835,7 +844,7 @@ export default function EetcafePage() {
       {/* ============================================
           HERO SECTION
       ============================================ */}
-      <section className="relative min-h-screen flex items-center pt-24 md:pt-0">
+      <section className="relative min-h-[calc(100vh-12rem)] md:min-h-[calc(100vh-9rem)] flex items-center pt-12 md:pt-0">
         <div className="w-full max-w-7xl mx-auto px-4 md:px-8">
           <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-center">
             {/* Text Content - 55% */}
@@ -998,66 +1007,64 @@ export default function EetcafePage() {
 
           {/* Reservation card with thick border */}
           <div className="bg-white p-8 md:p-12 border-4 border-eetcafe-charcoal shadow-xl">
-            <form className="space-y-6">
-              <div>
-                <label className="block text-sm font-medium text-eetcafe-charcoal mb-2">
-                  Naam
-                </label>
-                <input
-                  type="text"
-                  className="w-full px-4 py-3 bg-eetcafe-beige/50 border-2 border-eetcafe-charcoal/20 focus:border-eetcafe-teal outline-none transition-colors"
-                  placeholder="Je naam"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
+            {/* Demo: the form is switched off, nothing can be filled in or sent */}
+            <form>
+              <fieldset disabled aria-describedby="demo-notice" className="min-w-0 space-y-6 opacity-60">
                 <div>
                   <label className="block text-sm font-medium text-eetcafe-charcoal mb-2">
-                    Datum
+                    Naam
                   </label>
                   <input
-                    type="date"
+                    type="text"
                     className="w-full px-4 py-3 bg-eetcafe-beige/50 border-2 border-eetcafe-charcoal/20 focus:border-eetcafe-teal outline-none transition-colors"
+                    placeholder="Je naam"
                   />
                 </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-eetcafe-charcoal mb-2">
+                      Datum
+                    </label>
+                    <input
+                      type="date"
+                      className="w-full px-4 py-3 bg-eetcafe-beige/50 border-2 border-eetcafe-charcoal/20 focus:border-eetcafe-teal outline-none transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-eetcafe-charcoal mb-2">
+                      Personen
+                    </label>
+                    <select className="w-full px-4 py-3 bg-eetcafe-beige/50 border-2 border-eetcafe-charcoal/20 focus:border-eetcafe-teal outline-none transition-colors">
+                      <option>2 personen</option>
+                      <option>3 personen</option>
+                      <option>4 personen</option>
+                      <option>5 personen</option>
+                      <option>6+ personen</option>
+                    </select>
+                  </div>
+                </div>
+
                 <div>
                   <label className="block text-sm font-medium text-eetcafe-charcoal mb-2">
-                    Personen
+                    Telefoon
                   </label>
-                  <select className="w-full px-4 py-3 bg-eetcafe-beige/50 border-2 border-eetcafe-charcoal/20 focus:border-eetcafe-teal outline-none transition-colors">
-                    <option>2 personen</option>
-                    <option>3 personen</option>
-                    <option>4 personen</option>
-                    <option>5 personen</option>
-                    <option>6+ personen</option>
-                  </select>
+                  <input
+                    type="tel"
+                    className="w-full px-4 py-3 bg-eetcafe-beige/50 border-2 border-eetcafe-charcoal/20 focus:border-eetcafe-teal outline-none transition-colors"
+                    placeholder="+31 6..."
+                  />
                 </div>
-              </div>
 
-              <div>
-                <label className="block text-sm font-medium text-eetcafe-charcoal mb-2">
-                  Telefoon
-                </label>
-                <input
-                  type="tel"
-                  className="w-full px-4 py-3 bg-eetcafe-beige/50 border-2 border-eetcafe-charcoal/20 focus:border-eetcafe-teal outline-none transition-colors"
-                  placeholder="+31 6..."
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-4 bg-eetcafe-teal text-white font-medium hover:bg-eetcafe-teal/90 transition-colors flex items-center justify-center gap-2 min-h-[56px]"
-                data-cursor-hover
-              >
-                <CheckCircle className="w-5 h-5" />
-                Reservering aanvragen
-              </button>
+                <button
+                  type="submit"
+                  className="w-full py-4 bg-eetcafe-teal text-white font-medium cursor-not-allowed flex items-center justify-center gap-2 min-h-[56px]"
+                >
+                  <CheckCircle className="w-5 h-5" />
+                  Reservering aanvragen
+                </button>
+              </fieldset>
             </form>
-
-            <p className="mt-6 text-center text-sm text-eetcafe-charcoal/50">
-              Of bel direct: <a href="tel:+31623434286" className="text-eetcafe-teal hover:underline">+31 6 23434286</a>
-            </p>
           </div>
         </div>
       </section>
@@ -1072,56 +1079,17 @@ export default function EetcafePage() {
               <p className="text-eetcafe-orange text-sm font-medium tracking-wider uppercase mb-4">
                 Contact
               </p>
-              <h2 className="font-serif text-4xl md:text-5xl mb-8">
+              <h2 className="font-serif text-4xl md:text-5xl">
                 Eetcafe De Demo
               </h2>
-              
-              <div className="space-y-4">
-                <div className="flex items-start gap-4">
-                  <MapPin className="w-5 h-5 text-eetcafe-orange mt-1 flex-shrink-0" />
-                  <div>
-                    <p className="font-medium">Adres</p>
-                    <p className="text-white/70">Utrecht 3553 CW</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <Phone className="w-5 h-5 text-eetcafe-orange mt-1 flex-shrink-0" />
-                  <div>
-                    <p className="font-medium">Telefoon</p>
-                    <a href="tel:+31623434286" className="text-white/70 hover:text-eetcafe-orange transition-colors">
-                      +31 6 23434286
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <Mail className="w-5 h-5 text-eetcafe-orange mt-1 flex-shrink-0" />
-                  <div>
-                    <p className="font-medium">Email</p>
-                    <a href="mailto:info@techsolutionsutrecht.nl" className="text-white/70 hover:text-eetcafe-orange transition-colors">
-                      info@techsolutionsutrecht.nl
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <Clock className="w-5 h-5 text-eetcafe-orange mt-1 flex-shrink-0" />
-                  <div>
-                    <p className="font-medium">Openingstijden</p>
-                    <p className="text-white/70">Ma-Zo: 11:00 - 23:00</p>
-                  </div>
-                </div>
-              </div>
             </div>
 
-            <div className="flex flex-col justify-center">
-              {/* Abstract map placeholder */}
-              <div className="aspect-square bg-eetcafe-teal/20 border-4 border-white/10 flex items-center justify-center">
-                <div className="text-center p-8">
-                  <MapPin className="w-12 h-12 text-eetcafe-orange mx-auto mb-4" />
-                  <p className="text-white/70">Utrecht 3553 CW</p>
-                  <p className="text-sm text-white/50 mt-2">Nederland</p>
+            <div className="flex flex-col justify-end">
+              <div className="flex items-start gap-4">
+                <Clock className="w-5 h-5 text-eetcafe-orange mt-1 flex-shrink-0" />
+                <div>
+                  <p className="font-medium">Openingstijden</p>
+                  <p className="text-white/70">Ma-Zo: 11:00 - 23:00</p>
                 </div>
               </div>
             </div>
@@ -1132,17 +1100,13 @@ export default function EetcafePage() {
       {/* ============================================
           FOOTER
       ============================================ */}
-      <footer className="py-12 bg-eetcafe-charcoal border-t-4 border-eetcafe-teal">
+      <footer className="pt-12 pb-32 bg-eetcafe-charcoal border-t-4 border-eetcafe-teal">
         <div className="max-w-4xl mx-auto px-4 md:px-8">
           <p className="text-white/80 text-sm leading-relaxed text-center">
-            Deze website is een demonstratieversie. Alle intellectuele eigendomsrechten en inhoud behoren toe aan TechSolutionsUtrecht.
-          </p>
-          <p className="text-white/60 text-sm text-center mt-4">
-            Adres: Utrecht 3553 CW<br />
-            Tel: +31 6 23434286<br />
-            Email: info@techsolutionsutrecht.nl<br />
-            KvK: 99202301<br />
-            Site: techsolutiosutrecht.nl
+            Website gemaakt door TechSolutionsUtrecht. Wil je ook zo'n website? Bel{' '}
+            <a href="tel:+31625518708" className="text-white underline underline-offset-4 hover:text-eetcafe-orange transition-colors whitespace-nowrap">06 25518708</a>{' '}
+            of kijk op{' '}
+            <a href="https://techsolutionsutrecht.nl" target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-4 hover:text-eetcafe-orange transition-colors">techsolutionsutrecht.nl</a>.
           </p>
         </div>
       </footer>
