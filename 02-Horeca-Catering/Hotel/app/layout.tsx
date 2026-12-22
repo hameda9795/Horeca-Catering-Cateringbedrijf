@@ -4,6 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Hotel Demo Utrecht (DEMO)",
   description: "Een boutique hotel ervaring in het hart van Utrecht - Demo website door TechSolutionsUtrecht",
+  robots: "noindex",
 };
 
 export default function RootLayout({

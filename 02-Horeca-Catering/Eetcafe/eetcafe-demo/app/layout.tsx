@@ -4,6 +4,7 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'Eetcafe De Demo - Eten & Drinken in Utrecht',
   description: 'Eetcafe De Demo - Een plek voor goed eten, drinken en gesprekken in Utrecht.',
+  robots: 'noindex',
 }
 
 export default function RootLayout({
