@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Van den Berg Accountants | Financieel Administratie & Advies",
   description: "Van den Berg Accountants is uw vertrouwde partner voor boekhouding, fiscaal advies en administratie. Sinds 1987 helpen wij ondernemers met hun financiële zaken.",
   keywords: "accountant, boekhouding, fiscaal advies, Utrecht, administratie, belastingadviseur, jaarrekening",
+  robots: "noindex",
 };
 
 export default function RootLayout({

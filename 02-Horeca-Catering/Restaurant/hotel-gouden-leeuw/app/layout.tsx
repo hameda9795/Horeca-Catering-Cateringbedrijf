@@ -39,6 +39,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'nl_NL',
   },
+  robots: 'noindex',
 };
 
 export default function RootLayout({

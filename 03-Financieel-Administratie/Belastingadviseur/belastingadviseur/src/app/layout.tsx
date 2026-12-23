@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   title: "De Brug Adviseurs | Belastingadviseur & Financieel Advies",
   description: "Uw partner in belastingadvies, financiële administratie en bedrijfsadvies. Persoonlijk, professioneel en betrouwbaar sinds 1987.",
   keywords: "belastingadviseur, financieel advies, administratie, boekhouding, Nederland, Utrecht",
+  robots: "noindex",
 };
 
 export default function RootLayout({

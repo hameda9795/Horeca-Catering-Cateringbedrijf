@@ -17,6 +17,7 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   title: 'De Lunchkamer | Horeca & Catering Utrecht',
   description: 'Dagverse broodjes, huisgemaakte soepen en verrassende salades. Wij verzorgen jouw lunch met passie en lokale ingrediënten.',
+  robots: 'noindex',
 }
 
 export default function RootLayout({
