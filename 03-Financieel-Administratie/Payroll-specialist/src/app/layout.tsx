@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: "SalarisPro Nederland | Loonspecificaties, precies en op tijd",
   description: "Professionele salarisadministratie voor MKB in Nederland. Uitbesteden van loonadministratie, loonspecificaties en HR-administratie.",
   keywords: "salarisadministratie, loonadministratie, loonspecificatie, payroll, Nederland, MKB",
+  robots: "noindex",
 };
 
 export default function RootLayout({

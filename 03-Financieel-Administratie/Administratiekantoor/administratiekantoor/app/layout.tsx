@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Bureau Dekker | Administratiekantoor in Utrecht",
   description: "Uw vertrouwde partner voor administratie, belastingen en financieel advies. Persoonlijke service met een modern perspectief.",
   keywords: "administratiekantoor, boekhouding, belastingen, Utrecht, financieel advies, salarisadministratie",
+  robots: "noindex",
 };
 
 export default function RootLayout({

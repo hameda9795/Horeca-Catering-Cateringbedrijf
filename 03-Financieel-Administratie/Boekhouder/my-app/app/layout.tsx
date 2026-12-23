@@ -20,6 +20,7 @@ export const metadata: Metadata = {
   title: "De Betrouwbare Boekhouder Amsterdam | Uw Financiële Partner",
   description: "Professionele boekhoudkundige diensten in Amsterdam. Jaarrekeningen, loonadministratie, BTW-aangifte en fiscaal advies. Gratis adviesgesprek mogelijk.",
   keywords: "boekhouder, accountant, Amsterdam, jaarrekening, loonadministratie, BTW, fiscaal advies",
+  robots: "noindex",
 };
 
 export default function RootLayout({
