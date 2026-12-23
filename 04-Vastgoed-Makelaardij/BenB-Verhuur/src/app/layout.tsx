@@ -5,6 +5,7 @@ import { FloatingCTA } from "@/components/layout/floating-cta";
 import { Footer } from "@/components/layout/footer";
 
 export const metadata: Metadata = {
+  robots: "noindex",
   title: "VakantieHuizen Pro - Uw woning, onze zorg, tevreden gasten",
   description: "Professioneel beheer van uw vakantiewoning of B&B in Nederland. Verdien meer met minder zorgen.",
   keywords: "vakantiewoning, verhuur, Airbnb beheer, B&B, Amsterdam, Utrecht, vakantiehuis",
