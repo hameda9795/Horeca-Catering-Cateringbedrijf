@@ -153,12 +153,6 @@ export default function Footer() {
               </li>
             </ul>
             
-            {/* KVK Info */}
-            <div className="mt-4 pt-4 border-t border-white/10">
-              <p className="text-white/50 text-xs">
-                KvK: {DEMO_CONTACT.kvk}
-              </p>
-            </div>
           </div>
 
           {/* Column 4: Newsletter */}

@@ -361,9 +361,6 @@ export default function ContactPage() {
               <ChevronRight className="w-4 h-4 rotate-180" />
               Terug naar home
             </a>
-            <p className="text-white/40 text-sm">
-              KvK: {DEMO_CONTACT.kvk}
-            </p>
           </div>
         </div>
       </footer>

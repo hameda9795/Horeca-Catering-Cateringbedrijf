@@ -48,14 +48,6 @@ export function Footer() {
               Sinds 1987 dé vertrouwde partner voor ondernemers. 
               Persoonlijk advies, heldere cijfers, duurzame relaties.
             </p>
-
-            {/* KvK and Registration info */}
-            <div className="space-y-2 text-xs text-warm-beige/50">
-              <p>KvK: 12345678</p>
-              <p>BTW: NL123456789B01</p>
-              <p>AFM Vergunning: 12345678</p>
-              <p>IBA Register: 12345</p>
-            </div>
           </div>
 
           {/* Links Columns */}
