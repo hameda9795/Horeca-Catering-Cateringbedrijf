@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, FormEvent } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import CustomCursor from '@/components/CustomCursor'
@@ -13,14 +13,7 @@ export default function LoginPage() {
     password: '',
   })
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault()
-    
-    if (formData.email && formData.password) {
-      alert('Succesvol ingelogd!\n\nJe wordt doorgestuurd naar het dashboard.')
-      router.push('/dashboard')
-    }
-  }
+  const openDemo = () => router.push('/dashboard')
 
   return (
     <>
@@ -40,7 +33,11 @@ export default function LoginPage() {
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={(e) => e.preventDefault()}>
+            <p id="demo-form-login" className="mb-4 text-sm font-medium">
+              Dit formulier is een voorbeeld en verstuurt niets.
+            </p>
+            <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
             <div className="flex flex-col gap-2">
               <label htmlFor="email" className="text-sm font-medium text-primary">E-mailadres</label>
               <input
@@ -70,7 +67,15 @@ export default function LoginPage() {
             <button type="submit" className="w-full bg-accent text-white border border-accent py-4 font-body text-sm font-semibold hover:bg-accent-light hover:border-accent-light transition-all">
               Inloggen
             </button>
+            </fieldset>
           </form>
+          <button
+            type="button"
+            onClick={openDemo}
+            className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+          >
+            Demo bekijken
+          </button>
 
           {/* Demo Credentials */}
           <div className="bg-cream p-4 mt-6 border-l-4 border-accent">

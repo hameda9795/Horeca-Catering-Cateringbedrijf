@@ -10,7 +10,6 @@ import {
   Clock, 
   Send, 
   ArrowRight,
-  CheckCircle,
   User,
   Building,
   MessageSquare
@@ -50,7 +49,6 @@ const contactInfo = [
 ];
 
 export default function ContactPage() {
-  const [isSubmitted, setIsSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -59,12 +57,6 @@ export default function ContactPage() {
     subject: "",
     message: "",
   });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Simulate form submission
-    setIsSubmitted(true);
-  };
 
   return (
     <>
@@ -138,29 +130,11 @@ export default function ContactPage() {
                 Vul het formulier in
               </h2>
 
-              {isSubmitted ? (
-                <motion.div 
-                  className="bg-[#F5F0E8] brutal-border p-8 text-center"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                >
-                  <div className="w-16 h-16 bg-[#C17A5C] brutal-border flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle className="w-8 h-8 text-white" />
-                  </div>
-                  <h3 className="font-serif text-2xl font-semibold mb-2">Bedankt voor uw bericht!</h3>
-                  <p className="text-[#6D5B4F] mb-6">
-                    We hebben uw aanvraag ontvangen en nemen binnen 24 uur contact met u op.
+                <form onSubmit={(e) => e.preventDefault()}>
+                  <p id="demo-form-contact" className="mb-4 text-sm font-medium">
+                    Dit formulier is een voorbeeld en verstuurt niets.
                   </p>
-                  <Button 
-                    onClick={() => setIsSubmitted(false)}
-                    variant="outline"
-                    className="brutal-border bg-transparent"
-                  >
-                    Nieuw bericht versturen
-                  </Button>
-                </motion.div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                  <fieldset disabled aria-describedby="demo-form-contact" className="min-w-0 space-y-6 opacity-60">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <Label htmlFor="name" className="font-mono text-sm uppercase tracking-wider">
@@ -266,8 +240,8 @@ export default function ContactPage() {
                     Door dit formulier te versturen gaat u akkoord met onze{" "}
                     <Link href="#" className="underline hover:text-[#C17A5C]">privacyvoorwaarden</Link>.
                   </p>
+                  </fieldset>
                 </form>
-              )}
             </motion.div>
 
             {/* Map / Location Info */}

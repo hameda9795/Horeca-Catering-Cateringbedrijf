@@ -304,14 +304,19 @@ export default function RoomGrid() {
                 </div>
 
                 {/* CTA Buttons */}
+                <p id="demo-form-kamer" className="mb-4 text-sm font-medium text-navy">
+                  Dit formulier is een voorbeeld en verstuurt niets.
+                </p>
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <button 
-                    onClick={() => setSelectedRoom(null)}
-                    className="flex-1 py-4 bg-navy text-white font-medium rounded-xl hover:bg-navy-light transition-colors btn-shimmer flex items-center justify-center gap-2"
-                  >
-                    Boek Nu
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
+                  <fieldset disabled aria-describedby="demo-form-kamer" className="min-w-0 flex-1 opacity-60">
+                    <button
+                      type="button"
+                      className="w-full py-4 bg-navy text-white font-medium rounded-xl hover:bg-navy-light transition-colors btn-shimmer flex items-center justify-center gap-2"
+                    >
+                      Boek Nu
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                  </fieldset>
                   <button 
                     onClick={() => setSelectedRoom(null)}
                     className="flex-1 py-4 border-2 border-navy text-navy font-medium rounded-xl hover:bg-navy hover:text-white transition-colors"

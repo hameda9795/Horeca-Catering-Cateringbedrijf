@@ -32,12 +32,6 @@ export default function Hero() {
     setIsLoaded(true);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Scroll to rooms section
-    document.getElementById('kamers')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image with Parallax Effect */}
@@ -137,7 +131,11 @@ export default function Hero() {
           transition={{ delay: 0.9, duration: 0.6 }}
           className="bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl p-6 sm:p-8 max-w-4xl mx-auto"
         >
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <form onSubmit={(e) => e.preventDefault()}>
+            <p id="demo-form-beschikbaarheid" className="mb-4 text-sm font-medium text-navy">
+              Dit formulier is een voorbeeld en verstuurt niets.
+            </p>
+            <fieldset disabled aria-describedby="demo-form-beschikbaarheid" className="min-w-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 opacity-60">
             {/* Check-in Date */}
             <div className="relative">
               <label className="block text-navy/70 text-xs font-medium uppercase tracking-wider mb-2">
@@ -200,6 +198,7 @@ export default function Hero() {
                 Bekijk Beschikbaarheid
               </button>
             </div>
+            </fieldset>
           </form>
         </motion.div>
 

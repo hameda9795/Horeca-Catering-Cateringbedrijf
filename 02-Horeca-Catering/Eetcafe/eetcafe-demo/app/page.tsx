@@ -248,21 +248,10 @@ function LoginModal({
 }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
-
-    if (username === 'demo' && password === 'demo123') {
-      onLogin('admin');
-      onClose();
-    } else if (username === 'klant' && password === 'demo123') {
-      onLogin('client');
-      onClose();
-    } else {
-      setError('Onjuiste inloggegevens');
-    }
+  const openDemo = (role: 'admin' | 'client') => {
+    onLogin(role);
+    onClose();
   };
 
   if (!isOpen) return null;
@@ -289,7 +278,11 @@ function LoginModal({
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={(e) => e.preventDefault()}>
+          <p id="demo-form-login" className="mb-4 text-sm font-medium">
+            Dit formulier is een voorbeeld en verstuurt niets.
+          </p>
+          <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
           <div>
             <label className="block text-sm font-medium mb-2">Gebruikersnaam</label>
             <div className="relative">
@@ -318,10 +311,6 @@ function LoginModal({
             </div>
           </div>
 
-          {error && (
-            <p className="text-eetcafe-orange text-sm">{error}</p>
-          )}
-
           <button
             type="submit"
             className="w-full py-3 bg-eetcafe-teal text-white font-medium hover:bg-eetcafe-teal/90 transition-colors"
@@ -329,7 +318,22 @@ function LoginModal({
           >
             Inloggen
           </button>
+          </fieldset>
         </form>
+        <button
+          type="button"
+          onClick={() => openDemo('admin')}
+          className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+        >
+          Beheerdemo bekijken
+        </button>
+        <button
+          type="button"
+          onClick={() => openDemo('client')}
+          className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+        >
+          Klantdemo bekijken
+        </button>
       </div>
     </div>
   );
@@ -459,7 +463,10 @@ function AdminPanel({ onLogout }: { onLogout: () => void }) {
           <div className="grid md:grid-cols-2 gap-8">
             <div className="bg-white border-2 border-eetcafe-charcoal/10 p-6">
               <h2 className="text-xl font-serif mb-4">Menu Toevoegen</h2>
-              <form onSubmit={addMenuItem} className="space-y-4">
+              <form onSubmit={addMenuItem} aria-describedby="demo-form-menu" className="space-y-4">
+                <p id="demo-form-menu" className="text-sm font-medium">
+                  Dit formulier is een voorbeeld en verstuurt niets.
+                </p>
                 <div>
                   <label className="block text-sm font-medium mb-1">Naam</label>
                   <input
@@ -1008,8 +1015,11 @@ export default function EetcafePage() {
           {/* Reservation card with thick border */}
           <div className="bg-white p-8 md:p-12 border-4 border-eetcafe-charcoal shadow-xl">
             {/* Demo: the form is switched off, nothing can be filled in or sent */}
-            <form>
-              <fieldset disabled aria-describedby="demo-notice" className="min-w-0 space-y-6 opacity-60">
+            <form onSubmit={(e) => e.preventDefault()}>
+              <p id="demo-form-reservering" className="mb-4 text-sm font-medium">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-notice demo-form-reservering" className="min-w-0 space-y-6 opacity-60">
                 <div>
                   <label className="block text-sm font-medium text-eetcafe-charcoal mb-2">
                     Naam

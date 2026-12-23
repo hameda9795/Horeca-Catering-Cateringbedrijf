@@ -241,10 +241,15 @@ export function LeaveCalendar() {
                       </div>
                     ))}
                 </div>
-                <Button className="w-full">
-                  <Umbrella className="w-4 h-4 mr-2" />
-                  Verlof aanvragen
-                </Button>
+                <p id="demo-form-verlof" className="mb-2 text-sm font-medium">
+                  Dit formulier is een voorbeeld en verstuurt niets.
+                </p>
+                <fieldset disabled aria-describedby="demo-form-verlof" className="min-w-0 opacity-60">
+                  <Button className="w-full">
+                    <Umbrella className="w-4 h-4 mr-2" />
+                    Verlof aanvragen
+                  </Button>
+                </fieldset>
               </CardContent>
             </Card>
           </motion.div>

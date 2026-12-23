@@ -39,12 +39,6 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
   const [email, setEmail] = useState('');
   const [bookingCode, setBookingCode] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Demo login - accepts any input
-    onLogin();
-  };
-
   return (
     <div className="min-h-screen bg-cream flex items-center justify-center p-4">
       <motion.div
@@ -64,7 +58,11 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={(e) => e.preventDefault()}>
+          <p id="demo-form-login" className="mb-4 text-sm font-medium">
+            Dit formulier is een voorbeeld en verstuurt niets.
+          </p>
+          <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
           <div>
             <label className="block text-navy/70 text-sm mb-2">E-mailadres</label>
             <input
@@ -91,7 +89,15 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
           >
             Inloggen
           </button>
+          </fieldset>
         </form>
+        <button
+          type="button"
+          onClick={onLogin}
+          className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+        >
+          Demo bekijken
+        </button>
 
         <p className="text-center text-navy/40 text-xs mt-6">
           DEMO - Vul willekeurige gegevens in
@@ -191,28 +197,12 @@ function UpgradeCard({ title, price, features, image }: {
 function PortalDashboard({ onLogout }: { onLogout: () => void }) {
   const [activeTab, setActiveTab] = useState('overview');
   const [lateCheckout, setLateCheckout] = useState(false);
-  const [messages, setMessages] = useState([
+  const [messages] = useState([
     { text: 'Welkom bij Hotel De Gouden Leeuw! Kan ik u ergens mee helpen?', isUser: false },
   ]);
   const [newMessage, setNewMessage] = useState('');
 
   const booking = demoBookings[0];
-
-  const handleSendMessage = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newMessage.trim()) return;
-    
-    setMessages(prev => [...prev, { text: newMessage, isUser: true }]);
-    setNewMessage('');
-    
-    // Auto-reply after delay
-    setTimeout(() => {
-      setMessages(prev => [...prev, { 
-        text: 'Dank voor uw bericht! Onze receptie zal spoedig contact met u opnemen.', 
-        isUser: false 
-      }]);
-    }, 1000);
-  };
 
   return (
     <div className="min-h-screen bg-cream">
@@ -525,7 +515,11 @@ function PortalDashboard({ onLogout }: { onLogout: () => void }) {
             </div>
 
             {/* Input */}
-            <form onSubmit={handleSendMessage} className="p-4 bg-white border-t flex gap-2">
+            <form onSubmit={(e) => e.preventDefault()} className="p-4 bg-white border-t">
+              <p id="demo-form-bericht" className="mb-2 text-sm font-medium">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-bericht" className="min-w-0 flex gap-2 opacity-60">
               <input
                 type="text"
                 value={newMessage}
@@ -539,6 +533,7 @@ function PortalDashboard({ onLogout }: { onLogout: () => void }) {
               >
                 <Send className="w-5 h-5" />
               </button>
+              </fieldset>
             </form>
           </div>
         )}

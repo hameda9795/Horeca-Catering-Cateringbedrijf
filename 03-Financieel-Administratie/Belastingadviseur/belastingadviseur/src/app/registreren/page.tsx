@@ -2,17 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingActionButton from "@/components/FloatingActionButton";
 import { Eye, EyeOff, Lock, Mail, ArrowRight, User, Building2, Phone, CheckCircle2 } from "lucide-react";
 
 export default function RegisterPage() {
-  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
   const [formState, setFormState] = useState({
     firstName: "",
     lastName: "",
@@ -23,16 +20,6 @@ export default function RegisterPage() {
     confirmPassword: "",
     acceptTerms: false,
   });
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    // Demo registration
-    setIsSubmitted(true);
-    setTimeout(() => {
-      router.push("/login");
-    }, 2000);
-  };
 
   return (
     <>
@@ -57,19 +44,13 @@ export default function RegisterPage() {
                   </p>
                 </div>
 
-                {/* Success Message */}
-                {isSubmitted ? (
-                  <div className="flex flex-col items-center justify-center py-8 text-center">
-                    <CheckCircle2 className="w-16 h-16 text-green-500 mb-4" />
-                    <h3 className="text-xl font-serif mb-2">Account aangemaakt!</h3>
-                    <p className="text-concrete-600">
-                      U wordt doorgestuurd naar de login pagina...
-                    </p>
-                  </div>
-                ) : (
                   <>
                     {/* Register Form */}
-                    <form onSubmit={handleSubmit} className="space-y-5">
+                    <form onSubmit={(e) => e.preventDefault()}>
+                      <p id="demo-form-registratie" className="mb-4 text-sm font-medium">
+                        Dit formulier is een voorbeeld en verstuurt niets.
+                      </p>
+                      <fieldset disabled aria-describedby="demo-form-registratie" className="min-w-0 space-y-5 opacity-60">
                       {/* Name Fields */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
@@ -252,6 +233,7 @@ export default function RegisterPage() {
                         Account aanmaken
                         <ArrowRight className="ml-2 w-4 h-4" />
                       </button>
+                      </fieldset>
                     </form>
 
                     {/* Divider */}
@@ -274,7 +256,6 @@ export default function RegisterPage() {
                       Log in
                     </Link>
                   </>
-                )}
               </div>
 
               {/* Benefits Section */}

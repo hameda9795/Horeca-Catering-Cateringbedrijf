@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Calculator, Lock, User, Eye, EyeOff, AlertCircle } from "lucide-react";
+import { Calculator, Lock, User, Eye, EyeOff } from "lucide-react";
 import { GlassCard } from "@/components/custom/GlassCard";
 import { MagneticButton } from "@/components/custom/MagneticButton";
 import { Input } from "@/components/ui/input";
@@ -14,19 +14,16 @@ export default function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
   const { login, isLoading } = useAuth();
   const router = useRouter();
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-
-    const success = await login(username, password);
-    if (success) {
-      router.push("/dashboard");
+  const openDemo = async (role: "client" | "admin") => {
+    if (role === "admin") {
+      await login("admin", "admin123");
+      router.push("/admin");
     } else {
-      setError("Ongeldige gebruikersnaam of wachtwoord");
+      await login("demo", "demo123");
+      router.push("/dashboard");
     }
   };
 
@@ -60,18 +57,11 @@ export default function LoginPage() {
             </p>
           </div>
 
-          {error && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mb-6 p-3 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center gap-2 text-red-600 text-sm"
-            >
-              <AlertCircle className="w-4 h-4" />
-              {error}
-            </motion.div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={(e) => e.preventDefault()}>
+            <p id="demo-form-login" className="mb-4 text-sm font-medium">
+              Dit formulier is een voorbeeld en verstuurt niets.
+            </p>
+            <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-5 opacity-60">
             <div>
               <Label htmlFor="username" className="text-[#1e3a5f] dark:text-white">
                 Gebruikersnaam
@@ -141,12 +131,28 @@ export default function LoginPage() {
 
             <MagneticButton
               type="submit"
-              disabled={isLoading}
               className="w-full justify-center bg-[#d4af37] hover:bg-[#e5c158] text-[#1e3a5f] font-semibold disabled:opacity-50"
             >
-              {isLoading ? "Inloggen..." : "Inloggen"}
+              Inloggen
             </MagneticButton>
+            </fieldset>
           </form>
+          <button
+            type="button"
+            onClick={() => openDemo("client")}
+            disabled={isLoading}
+            className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+          >
+            Klantdemo bekijken
+          </button>
+          <button
+            type="button"
+            onClick={() => openDemo("admin")}
+            disabled={isLoading}
+            className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+          >
+            Beheerdemo bekijken
+          </button>
 
           <div className="mt-8 pt-6 border-t border-[#1e3a5f]/10">
             <p className="text-center text-sm text-muted-foreground mb-4">

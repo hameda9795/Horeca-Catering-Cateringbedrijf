@@ -60,13 +60,6 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
   const [username, setUsername] = useState('demo');
   const [password, setPassword] = useState('demo123');
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (username === 'demo' && password === 'demo123') {
-      onLogin();
-    }
-  };
-
   return (
     <div className="min-h-screen bg-navy-dark flex items-center justify-center p-4">
       <motion.div
@@ -84,7 +77,11 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
           <p className="text-white/60 text-sm">Admin Dashboard</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={(e) => e.preventDefault()}>
+          <p id="demo-form-login" className="mb-4 text-sm font-medium text-white">
+            Dit formulier is een voorbeeld en verstuurt niets.
+          </p>
+          <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
           <div>
             <label className="block text-white/70 text-sm mb-2">Gebruikersnaam</label>
             <input
@@ -109,7 +106,15 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
           >
             Inloggen
           </button>
+          </fieldset>
         </form>
+        <button
+          type="button"
+          onClick={onLogin}
+          className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity text-white"
+        >
+          Demo bekijken
+        </button>
 
         <p className="text-center text-white/40 text-xs mt-6">
           DEMO: gebruik demo / demo123

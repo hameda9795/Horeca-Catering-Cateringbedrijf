@@ -18,7 +18,6 @@ import {
   Mail, 
   Clock, 
   Send, 
-  CheckCircle,
   Crown,
   ChevronRight
 } from 'lucide-react';
@@ -50,14 +49,7 @@ export default function ContactPage() {
     subject: '',
     message: '',
   });
-  const [isSubmitted, setIsSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitted(true);
-    setTimeout(() => setIsSubmitted(false), 3000);
-  };
 
   return (
     <div className="min-h-screen bg-cream pt-24">
@@ -147,24 +139,11 @@ export default function ContactPage() {
                   Stuur ons een bericht
                 </h2>
 
-                {isSubmitted ? (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="text-center py-12"
-                  >
-                    <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
-                      <CheckCircle className="w-8 h-8 text-green-600" />
-                    </div>
-                    <h3 className="font-serif text-xl text-navy font-semibold mb-2">
-                      Bericht verzonden!
-                    </h3>
-                    <p className="text-navy/70">
-                      DEMO - Dit is een demonstratie
+                  <form onSubmit={(e) => e.preventDefault()}>
+                    <p id="demo-form-contact" className="mb-4 text-sm font-medium">
+                      Dit formulier is een voorbeeld en verstuurt niets.
                     </p>
-                  </motion.div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
+                    <fieldset disabled aria-describedby="demo-form-contact" className="min-w-0 space-y-6 opacity-60">
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-navy/70 text-sm mb-2">Naam *</label>
@@ -225,8 +204,8 @@ export default function ContactPage() {
                     <p className="text-navy/40 text-xs text-center">
                       DEMO - Bericht wordt niet echt verzonden
                     </p>
+                    </fieldset>
                   </form>
-                )}
               </div>
             </motion.div>
 

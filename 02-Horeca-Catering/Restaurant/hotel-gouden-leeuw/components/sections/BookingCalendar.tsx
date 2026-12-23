@@ -344,9 +344,14 @@ export default function BookingCalendar() {
                   })}
                 </div>
                 
-                <button className="w-full mt-4 py-4 bg-navy text-white font-medium rounded-xl hover:bg-navy-light transition-colors btn-shimmer">
-                  Selecteer uw verblijf
-                </button>
+                <p id="demo-form-verblijf" className="mt-4 text-sm font-medium text-navy">
+                  Dit formulier is een voorbeeld en verstuurt niets.
+                </p>
+                <fieldset disabled aria-describedby="demo-form-verblijf" className="min-w-0 opacity-60">
+                  <button className="w-full mt-4 py-4 bg-navy text-white font-medium rounded-xl hover:bg-navy-light transition-colors btn-shimmer">
+                    Selecteer uw verblijf
+                  </button>
+                </fieldset>
               </div>
             )}
 

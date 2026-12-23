@@ -12,7 +12,6 @@ import { useRouter } from "next/navigation";
 export default function LoginPage() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
     username: "",
     password: "",
@@ -22,21 +21,7 @@ export default function LoginPage() {
   const DEMO_USERNAME = "demo@example.com";
   const DEMO_PASSWORD = "demo123";
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-
-    // Demo authentication
-    if (formData.username === DEMO_USERNAME && formData.password === DEMO_PASSWORD) {
-      router.push("/dashboard");
-    } else {
-      alert("Ongeldige inloggegevens. Gebruik de demo credentials hieronder.");
-      setIsLoading(false);
-    }
-  };
+  const openDemo = () => router.push("/dashboard");
 
   const fillDemoCredentials = () => {
     setFormData({
@@ -170,7 +155,11 @@ export default function LoginPage() {
             Vul je gegevens in om toegang te krijgen tot je account.
           </p>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={(e) => e.preventDefault()}>
+            <p id="demo-form-login" className="mb-4 text-sm font-medium">
+              Dit formulier is een voorbeeld en verstuurt niets.
+            </p>
+            <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-6 opacity-60">
             <div className="space-y-2">
               <Label htmlFor="username" className="text-caption text-warm-taupe">
                 Gebruikersnaam
@@ -232,12 +221,19 @@ export default function LoginPage() {
 
             <Button
               type="submit"
-              disabled={isLoading}
               className="w-full h-14 bg-warm-charcoal hover:bg-warm-terracotta text-warm-cream rounded-none font-display tracking-wide transition-colors disabled:opacity-50"
             >
-              {isLoading ? "Bezig met inloggen..." : "Inloggen"}
+              Inloggen
             </Button>
+            </fieldset>
           </form>
+          <button
+            type="button"
+            onClick={openDemo}
+            className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+          >
+            Demo bekijken
+          </button>
 
           <div className="mt-8 pt-8 border-t border-warm-taupe/20">
             <p className="text-center text-sm text-warm-taupe">

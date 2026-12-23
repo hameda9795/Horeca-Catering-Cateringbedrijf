@@ -1,13 +1,11 @@
 'use client'
 
-import { useState, FormEvent } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import CustomCursor from '@/components/CustomCursor'
 import FloatingButton from '@/components/FloatingButton'
 
 export default function SignupPage() {
-  const router = useRouter()
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -16,23 +14,6 @@ export default function SignupPage() {
     passwordConfirm: '',
     agreeTerms: false,
   })
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault()
-    
-    if (formData.password !== formData.passwordConfirm) {
-      alert('De wachtwoorden komen niet overeen.')
-      return
-    }
-    
-    if (formData.password.length < 8) {
-      alert('Het wachtwoord moet minimaal 8 tekens bevatten.')
-      return
-    }
-    
-    alert('Account succesvol aangemaakt!\n\nJe kunt nu inloggen.')
-    router.push('/login')
-  }
 
   return (
     <>
@@ -52,7 +33,11 @@ export default function SignupPage() {
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="flex flex-col gap-md">
+          <form onSubmit={(e) => e.preventDefault()}>
+            <p id="demo-form-registratie" className="mb-4 text-sm font-medium">
+              Dit formulier is een voorbeeld en verstuurt niets.
+            </p>
+            <fieldset disabled aria-describedby="demo-form-registratie" className="min-w-0 flex flex-col gap-md opacity-60">
             <div className="form-group">
               <label htmlFor="name">Volledige naam</label>
               <input
@@ -132,6 +117,7 @@ export default function SignupPage() {
             <button type="submit" className="btn btn-primary btn-full">
               Account aanmaken
             </button>
+            </fieldset>
           </form>
 
           {/* Footer */}
