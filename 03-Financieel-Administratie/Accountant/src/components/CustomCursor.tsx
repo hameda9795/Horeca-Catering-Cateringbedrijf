@@ -14,6 +14,8 @@ export function CustomCursor() {
   const springConfig = { damping: 25, stiffness: 400 };
   const cursorXSpring = useSpring(cursorX, springConfig);
   const cursorYSpring = useSpring(cursorY, springConfig);
+  const ringXSpring = useSpring(cursorX, { damping: 30, stiffness: 200 });
+  const ringYSpring = useSpring(cursorY, { damping: 30, stiffness: 200 });
 
   useEffect(() => {
     // Check if mobile on mount and resize
@@ -104,8 +106,8 @@ export function CustomCursor() {
       <motion.div
         className="fixed top-0 left-0 pointer-events-none z-[9998]"
         style={{
-          x: useSpring(cursorX, { damping: 30, stiffness: 200 }),
-          y: useSpring(cursorY, { damping: 30, stiffness: 200 }),
+          x: ringXSpring,
+          y: ringYSpring,
           translateX: "-50%",
           translateY: "-50%",
         }}
