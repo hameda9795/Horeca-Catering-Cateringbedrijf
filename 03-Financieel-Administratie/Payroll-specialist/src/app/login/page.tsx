@@ -9,34 +9,22 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/lib/auth-context";
-import { Lock, User, AlertCircle } from "lucide-react";
+import { Lock, User } from "lucide-react";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
   const { login } = useAuth();
   const router = useRouter();
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-    setIsLoading(true);
-
-    const success = await login(email, password);
-    
-    if (success) {
-      if (email === "admin") {
-        router.push("/admin");
-      } else {
-        router.push("/dashboard");
-      }
+  const openDemo = async (role: "employee" | "admin") => {
+    if (role === "admin") {
+      await login("admin", "admin123");
+      router.push("/admin");
     } else {
-      setError("Ongeldige inloggegevens. Probeer 'demo' / 'demo123' of 'admin' / 'admin123'");
+      await login("demo", "demo123");
+      router.push("/dashboard");
     }
-    
-    setIsLoading(false);
   };
 
   return (
@@ -65,7 +53,11 @@ export default function LoginPage() {
           </CardHeader>
 
           <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={(e) => e.preventDefault()}>
+              <p id="demo-form-login" className="mb-4 text-sm font-medium text-white">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-white">
                   Gebruikersnaam
@@ -102,25 +94,28 @@ export default function LoginPage() {
                 </div>
               </div>
 
-              {error && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  className="flex items-center gap-2 text-red-300 text-sm p-3 bg-red-500/20 rounded-lg"
-                >
-                  <AlertCircle className="w-4 h-4 flex-shrink-0" />
-                  {error}
-                </motion.div>
-              )}
-
               <Button
                 type="submit"
                 className="w-full shimmer-gold text-accent-foreground"
-                disabled={isLoading}
               >
-                {isLoading ? "Bezig met inloggen..." : "Inloggen"}
+                Inloggen
               </Button>
+              </fieldset>
             </form>
+            <button
+              type="button"
+              onClick={() => openDemo("employee")}
+              className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity text-white"
+            >
+              Werknemersdemo bekijken
+            </button>
+            <button
+              type="button"
+              onClick={() => openDemo("admin")}
+              className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity text-white"
+            >
+              Beheerdemo bekijken
+            </button>
 
             <div className="mt-6 text-center">
               <Link

@@ -13,27 +13,12 @@ import { Badge } from "@/components/ui/badge";
 export default function LoginPage() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
     username: "",
     password: "",
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-    
-    // Simulate login delay
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    // Demo credentials check
-    if (formData.username === "demo" && formData.password === "demo123") {
-      router.push("/dashboard");
-    } else {
-      alert("Ongeldige inloggegevens. Gebruik: demo / demo123");
-      setIsLoading(false);
-    }
-  };
+  const openDemo = () => router.push("/dashboard");
 
   return (
     <div className="min-h-screen bg-[#F5F0E8] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
@@ -75,7 +60,11 @@ export default function LoginPage() {
 
           {/* Form */}
           <div className="p-8">
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={(e) => e.preventDefault()}>
+              <p id="demo-form-login" className="mb-4 text-sm font-medium">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-6 opacity-60">
               <div className="space-y-2">
                 <Label htmlFor="username" className="font-mono text-sm uppercase tracking-wider">
                   Gebruikersnaam
@@ -132,13 +121,20 @@ export default function LoginPage() {
               <Button 
                 type="submit"
                 size="lg"
-                disabled={isLoading}
                 className="w-full bg-[#2C2420] brutal-border text-white hover:bg-[#C17A5C] transition-all font-mono uppercase tracking-wider h-12 disabled:opacity-50"
               >
-                {isLoading ? "Bezig met inloggen..." : "Inloggen"}
+                Inloggen
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
+              </fieldset>
             </form>
+            <button
+              type="button"
+              onClick={openDemo}
+              className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+            >
+              Demo bekijken
+            </button>
 
             {/* Demo credentials */}
             <div className="mt-8 p-4 bg-[#F5F0E8] brutal-border">

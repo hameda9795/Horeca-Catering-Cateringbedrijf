@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, FormEvent } from 'react'
+import { useState } from 'react'
 import ScrollReveal from '../ScrollReveal'
 
 export default function ContactSection() {
@@ -10,12 +10,6 @@ export default function ContactSection() {
     subject: 'algemeen',
     message: '',
   })
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault()
-    alert('Bedankt voor je bericht! We nemen zo snel mogelijk contact met je op.\n\n(Dit is een demo - geen echt bericht verstuurd)')
-    setFormData({ name: '', email: '', subject: 'algemeen', message: '' })
-  }
 
   return (
     <section id="contact" className="section bg-cream overflow-hidden relative">
@@ -72,7 +66,11 @@ export default function ContactSection() {
           {/* Contact Form */}
           <ScrollReveal delay={300}>
             <div className="bg-white p-lg shadow-xl max-md:p-md">
-              <form onSubmit={handleSubmit} className="flex flex-col gap-md">
+              <form onSubmit={(e) => e.preventDefault()}>
+                <p id="demo-form-contact" className="mb-4 text-sm font-medium">
+                  Dit formulier is een voorbeeld en verstuurt niets.
+                </p>
+                <fieldset disabled aria-describedby="demo-form-contact" className="min-w-0 flex flex-col gap-md opacity-60">
                 <div className="form-group">
                   <label htmlFor="name">Naam</label>
                   <input
@@ -122,6 +120,7 @@ export default function ContactSection() {
                 <button type="submit" className="btn btn-primary btn-full">
                   Verstuur bericht
                 </button>
+                </fieldset>
               </form>
             </div>
           </ScrollReveal>

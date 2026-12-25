@@ -529,23 +529,12 @@ const LoginModal = ({
 }) => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-
-    if (username === "demo" && password === "demo123") {
-      onLogin("admin");
-      onClose();
-    } else if (username === "gast" && password === "demo123") {
-      onLogin("guest");
-      onClose();
-    } else {
-      setError("Ongeldige inloggegevens");
-    }
+  const openDemo = (role: "admin" | "guest") => {
+    onLogin(role);
+    onClose();
   };
 
   return (
@@ -562,7 +551,11 @@ const LoginModal = ({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={(e) => e.preventDefault()}>
+          <p id="demo-form-login" className="mb-4 text-sm font-medium">
+            Dit formulier is een voorbeeld en verstuurt niets.
+          </p>
+          <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
           <div>
             <label className="block text-sm font-medium mb-2">Gebruikersnaam</label>
             <input
@@ -584,20 +577,28 @@ const LoginModal = ({
             />
           </div>
 
-          {error && (
-            <p className="text-red-600 text-sm flex items-center gap-2">
-              <span className="w-1.5 h-1.5 bg-red-600 rounded-full" />
-              {error}
-            </p>
-          )}
-
           <button
             type="submit"
             className="w-full py-3 bg-teal text-white rounded-lg font-medium hover:bg-teal-dark transition-colors min-h-[48px]"
           >
             Inloggen
           </button>
+          </fieldset>
         </form>
+        <button
+          type="button"
+          onClick={() => openDemo("admin")}
+          className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+        >
+          Beheerdemo bekijken
+        </button>
+        <button
+          type="button"
+          onClick={() => openDemo("guest")}
+          className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+        >
+          Gastdemo bekijken
+        </button>
 
         <div className="mt-6 p-4 bg-white rounded-lg border border-gray-200">
           <p className="text-xs text-charcoal/60 mb-2">Demo accounts:</p>
@@ -1188,8 +1189,11 @@ export default function HotelPage() {
           {/* Editorial Form */}
           <div className="bg-white border-4 border-teal p-6 sm:p-10 lg:p-12 shadow-editorial">
             {/* Demo: the form is switched off, nothing can be filled in or sent */}
-            <form>
-              <fieldset disabled aria-describedby="demo-notice" className="min-w-0 space-y-8 opacity-60">
+            <form onSubmit={(e) => e.preventDefault()}>
+              <p id="demo-form-boeken" className="mb-4 text-sm font-medium">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-notice demo-form-boeken" className="min-w-0 space-y-8 opacity-60">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {/* Check-in */}
                   <div className="space-y-2">

@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -14,7 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Mail, Phone, MapPin, Clock, Send, CheckCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, Send } from "lucide-react";
 
 const contactInfo = [
   { icon: Mail, title: "E-mail", content: "Hier komt jouw e-mailadres" },
@@ -24,12 +23,6 @@ const contactInfo = [
 ];
 
 export default function ContactPage() {
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitted(true);
-  };
 
   return (
     <main className="min-h-screen pt-24 pb-16">
@@ -45,14 +38,11 @@ export default function ContactPage() {
             <Card>
               <CardHeader><CardTitle>Stuur ons een bericht</CardTitle></CardHeader>
               <CardContent>
-                {isSubmitted ? (
-                  <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-12">
-                    <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4"><CheckCircle className="w-8 h-8 text-green-600" /></div>
-                    <h3 className="text-xl font-bold mb-2">Bedankt!</h3>
-                    <p className="text-gray-600">We hebben uw bericht ontvangen en nemen zo snel mogelijk contact met u op.</p>
-                  </motion.div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
+                  <form onSubmit={(e) => e.preventDefault()}>
+                    <p id="demo-form-contact" className="mb-4 text-sm font-medium">
+                      Dit formulier is een voorbeeld en verstuurt niets.
+                    </p>
+                    <fieldset disabled aria-describedby="demo-form-contact" className="min-w-0 space-y-6 opacity-60">
                     <div className="grid md:grid-cols-2 gap-6">
                       <div className="space-y-2"><Label htmlFor="name">Naam *</Label><Input id="name" required /></div>
                       <div className="space-y-2"><Label htmlFor="company">Bedrijf</Label><Input id="company" /></div>
@@ -75,8 +65,8 @@ export default function ContactPage() {
                     </div>
                     <div className="space-y-2"><Label htmlFor="message">Bericht *</Label><Textarea id="message" rows={5} required placeholder="Vertel ons waarmee we u kunnen helpen..." /></div>
                     <Button type="submit" size="lg" className="w-full"><Send className="w-4 h-4 mr-2" />Versturen</Button>
+                    </fieldset>
                   </form>
-                )}
               </CardContent>
             </Card>
           </motion.div>

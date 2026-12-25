@@ -49,13 +49,6 @@ export default function TestPage() {
     },
   });
 
-  // Handle form submission
-  function onSubmit(values: FormValues) {
-    console.log("Form submitted:", values);
-    alert(`Form submitted successfully!\nName: ${values.name}\nEmail: ${values.email}`);
-    form.reset();
-  }
-
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 p-4">
       {/* Framer Motion animation wrapper */}
@@ -76,10 +69,11 @@ export default function TestPage() {
           </CardHeader>
           <CardContent>
             <Form {...form}>
-              <form
-                onSubmit={form.handleSubmit(onSubmit)}
-                className="space-y-6"
-              >
+              <form onSubmit={(e) => e.preventDefault()}>
+                <p id="demo-form-test" className="mb-4 text-sm font-medium">
+                  Dit formulier is een voorbeeld en verstuurt niets.
+                </p>
+                <fieldset disabled aria-describedby="demo-form-test" className="min-w-0 space-y-6 opacity-60">
                 <FormField
                   control={form.control}
                   name="name"
@@ -122,10 +116,10 @@ export default function TestPage() {
                 <Button
                   type="submit"
                   className="w-full"
-                  disabled={form.formState.isSubmitting}
                 >
-                  {form.formState.isSubmitting ? "Submitting..." : "Submit"}
+                  Submit
                 </Button>
+                </fieldset>
               </form>
             </Form>
           </CardContent>

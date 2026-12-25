@@ -27,6 +27,9 @@ export default function RootLayout({
     <html lang="nl">
       <body className={`${inter.variable} font-sans antialiased`}>
         <AuthProvider>
+          <p id="demo-notice" className="py-4 px-4 sm:px-6 lg:px-8 text-sm sm:text-base sm:text-center font-medium leading-relaxed bg-slate-900 text-white border-b border-white/10">
+            Dit is een demowebsite van TechSolutionsUtrecht. SalarisPro Nederland is hier een voorbeeldnaam. Alle gegevens over dit bedrijf zijn verzonnen. Deze website hoort niet bij een echt bedrijf met die naam.
+          </p>
           <FloatingNav />
           {children}
           <FloatingCTA />

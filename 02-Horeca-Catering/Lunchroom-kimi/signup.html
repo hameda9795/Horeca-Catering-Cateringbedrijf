@@ -32,7 +32,9 @@
                 <p class="auth-subtitle">Registreer om bestellingen te plaatsen</p>
             </div>
 
-            <form class="auth-form" id="signupForm">
+            <form class="auth-form" id="signupForm" onsubmit="return false">
+                <p id="demo-form-signup" style="margin-bottom: 1rem; font-size: var(--text-sm); font-weight: 500;">Dit formulier is een voorbeeld en verstuurt niets.</p>
+                <fieldset disabled aria-describedby="demo-form-signup" style="min-width: 0; margin: 0; padding: 0; border: 0; opacity: 0.6;">
                 <div class="form-group">
                     <label for="name">Volledige naam</label>
                     <input type="text" id="name" name="name" required placeholder="Jan Jansen">
@@ -60,6 +62,7 @@
                     </label>
                 </div>
                 <button type="submit" class="btn btn-primary btn-full">Account aanmaken</button>
+                </fieldset>
             </form>
 
             <div class="auth-footer">
@@ -75,27 +78,5 @@
     </div>
 
     <script src="script.js"></script>
-    <script>
-        // Signup form handler
-        document.getElementById('signupForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const password = document.getElementById('password').value;
-            const passwordConfirm = document.getElementById('passwordConfirm').value;
-            
-            if (password !== passwordConfirm) {
-                alert('De wachtwoorden komen niet overeen.');
-                return;
-            }
-            
-            if (password.length < 8) {
-                alert('Het wachtwoord moet minimaal 8 tekens bevatten.');
-                return;
-            }
-            
-            alert('Account succesvol aangemaakt!\n\nJe kunt nu inloggen.');
-            window.location.href = 'login.html';
-        });
-    </script>
 </body>
 </html>

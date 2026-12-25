@@ -378,27 +378,11 @@ function LoginModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [loginError, setLoginError] = useState('');
-
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoginError('');
-
-    const expectedUsername = activeTab === 'admin' ? 'demo' : 'klant';
-    const expectedPassword = 'demo123';
-
-    if (username === expectedUsername && password === expectedPassword) {
-      setIsLoggedIn(true);
-    } else {
-      setLoginError('Ongeldige inloggegevens. Probeer opnieuw.');
-    }
-  };
 
   const handleClose = () => {
     setIsLoggedIn(false);
     setUsername('');
     setPassword('');
-    setLoginError('');
     onClose();
   };
 
@@ -442,7 +426,11 @@ function LoginModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
               </TabsContent>
             </Tabs>
 
-            <form onSubmit={handleLogin} className="space-y-4 mt-4">
+            <form onSubmit={(e) => e.preventDefault()} className="mt-4">
+              <p id="demo-form-login" className="mb-4 text-sm font-medium">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-4 opacity-60">
               <div>
                 <Label htmlFor="username">Gebruikersnaam</Label>
                 <Input
@@ -464,16 +452,21 @@ function LoginModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void 
                   placeholder="Voer wachtwoord in"
                 />
               </div>
-              {loginError && (
-                <p className="text-sm text-red-500">{loginError}</p>
-              )}
               <Button 
                 type="submit" 
                 className="w-full bg-teal hover:bg-teal-800 text-white"
               >
                 Inloggen
               </Button>
+              </fieldset>
             </form>
+            <button
+              type="button"
+              onClick={() => setIsLoggedIn(true)}
+              className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+            >
+              Demo bekijken
+            </button>
           </div>
         ) : (
           <div className="p-6">
@@ -1080,14 +1073,6 @@ function ContactSection() {
     guests: '',
     message: '',
   });
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Simulate form submission
-    setIsSubmitted(true);
-    setTimeout(() => setIsSubmitted(false), 3000);
-  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData((prev) => ({
@@ -1157,16 +1142,11 @@ function ContactSection() {
 
             {/* Right - Form */}
             <div className="bg-cream-200/50 p-8 sm:p-12 rounded-lg">
-              {isSubmitted ? (
-                <div className="h-full flex flex-col items-center justify-center text-center py-12">
-                  <div className="w-16 h-16 bg-teal/10 rounded-full flex items-center justify-center mb-6">
-                    <CheckCircle className="w-8 h-8 text-teal" />
-                  </div>
-                  <h3 className="font-serif text-2xl text-charcoal mb-2">Bedankt!</h3>
-                  <p className="text-charcoal/70">We nemen snel contact met u op.</p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={(e) => e.preventDefault()}>
+                  <p id="demo-form-aanvraag" className="mb-4 text-sm font-medium">
+                    Dit formulier is een voorbeeld en verstuurt niets.
+                  </p>
+                  <fieldset disabled aria-describedby="demo-form-aanvraag" className="min-w-0 space-y-6 opacity-60">
                   <div>
                     <label htmlFor="name" className="editorial-caption text-charcoal/60 block mb-2">
                       Naam
@@ -1262,8 +1242,8 @@ function ContactSection() {
                     Verstuur aanvraag
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
+                  </fieldset>
                 </form>
-              )}
             </div>
           </div>
         </div>
@@ -1354,6 +1334,11 @@ function App() {
           <Header onLoginClick={() => setIsLoginModalOpen(true)} />
           
           <main>
+            <div className="bg-cream pt-24 sm:pt-[104px] lg:pt-20">
+              <p id="demo-notice" className="py-4 px-4 sm:px-6 lg:px-8 text-sm sm:text-base sm:text-center font-medium leading-relaxed bg-charcoal text-cream">
+                Dit is een demowebsite van TechSolutionsUtrecht. Catering Atelier Utrecht is hier een voorbeeldnaam. Alle gegevens over dit bedrijf zijn verzonnen. Deze website hoort niet bij een echt bedrijf met die naam.
+              </p>
+            </div>
             <HeroSection />
             <PhilosophySection />
             <MenuJourneySection />

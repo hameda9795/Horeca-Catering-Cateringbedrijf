@@ -161,7 +161,11 @@ export default function Footer() {
             <p className="text-white/70 text-sm mb-4">
               Schrijf u in voor exclusieve aanbiedingen en het laatste nieuws.
             </p>
-            <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
+            <form onSubmit={(e) => e.preventDefault()}>
+              <p id="demo-form-nieuwsbrief" className="mb-4 text-sm font-medium">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-nieuwsbrief" className="min-w-0 space-y-3 opacity-60">
               <div className="relative">
                 <input
                   type="email"
@@ -175,6 +179,7 @@ export default function Footer() {
               >
                 Inschrijven
               </button>
+              </fieldset>
             </form>
             <p className="text-white/40 text-xs mt-3">
               DEMO - Geen echte nieuwsbrief

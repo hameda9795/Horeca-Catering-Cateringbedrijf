@@ -223,19 +223,8 @@ function initContactForm() {
     
     if (!form) return;
     
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        // Get form data
-        const formData = new FormData(form);
-        const data = Object.fromEntries(formData);
-        
-        // Show success message (demo)
-        alert('Bedankt voor je bericht! We nemen zo snel mogelijk contact met je op.\n\n(Dit is een demo - geen echt bericht verstuurd)');
-        
-        // Reset form
-        form.reset();
-    });
+    // Demo: the form is switched off and never sends anything
+    form.addEventListener('submit', (e) => e.preventDefault());
 }
 
 /**

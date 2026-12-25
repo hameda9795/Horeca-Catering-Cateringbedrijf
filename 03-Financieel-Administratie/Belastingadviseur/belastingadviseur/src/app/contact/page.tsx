@@ -59,23 +59,6 @@ export default function ContactPage() {
     subject: "",
     message: "",
   });
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Demo submission
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setFormState({
-        name: "",
-        email: "",
-        phone: "",
-        subject: "",
-        message: "",
-      });
-    }, 3000);
-  };
 
   return (
     <>
@@ -134,16 +117,11 @@ export default function ContactPage() {
                   Stuur ons een bericht
                 </h2>
                 
-                {isSubmitted ? (
-                  <div className="flex flex-col items-center justify-center py-12 text-center">
-                    <CheckCircle2 className="w-16 h-16 text-green-500 mb-4" />
-                    <h3 className="text-xl font-serif mb-2">Bedankt voor uw bericht!</h3>
-                    <p className="text-concrete-600">
-                      We nemen zo snel mogelijk contact met u op.
+                  <form onSubmit={(e) => e.preventDefault()}>
+                    <p id="demo-form-contact" className="mb-4 text-sm font-medium">
+                      Dit formulier is een voorbeeld en verstuurt niets.
                     </p>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
+                    <fieldset disabled aria-describedby="demo-form-contact" className="min-w-0 space-y-6 opacity-60">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div>
                         <label htmlFor="name" className="block text-sm font-medium text-ink mb-2">
@@ -248,8 +226,8 @@ export default function ContactPage() {
                       Verstuur bericht
                       <Send className="ml-2 w-4 h-4" />
                     </button>
+                    </fieldset>
                   </form>
-                )}
               </div>
               
               {/* Map Placeholder */}

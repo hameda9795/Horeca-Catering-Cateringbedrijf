@@ -245,16 +245,21 @@ export default function BlogPage() {
               Schrijf u in voor onze nieuwsbrief en ontvang maandelijks het laatste nieuws 
               over belastingen en ondernemerschap.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="Uw e-mailadres"
-                className="flex-1 px-4 py-3 rounded-xl border border-[#1e3a5f]/20 bg-white/50 dark:bg-[#0f172a]/50 focus:outline-none focus:ring-2 focus:ring-[#d4af37]"
-                aria-label="E-mailadres voor nieuwsbrief"
-              />
-              <button className="px-6 py-3 rounded-xl bg-[#d4af37] hover:bg-[#e5c158] text-[#1e3a5f] font-semibold transition-colors">
-                Inschrijven
-              </button>
+            <div role="group" aria-label="Nieuwsbrief">
+              <p id="demo-form-nieuwsbrief" className="mb-4 text-sm font-medium">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-nieuwsbrief" className="min-w-0 flex flex-col sm:flex-row gap-3 max-w-md mx-auto opacity-60">
+                <input
+                  type="email"
+                  placeholder="Uw e-mailadres"
+                  className="flex-1 px-4 py-3 rounded-xl border border-[#1e3a5f]/20 bg-white/50 dark:bg-[#0f172a]/50 focus:outline-none focus:ring-2 focus:ring-[#d4af37]"
+                  aria-label="E-mailadres voor nieuwsbrief"
+                />
+                <button className="px-6 py-3 rounded-xl bg-[#d4af37] hover:bg-[#e5c158] text-[#1e3a5f] font-semibold transition-colors">
+                  Inschrijven
+                </button>
+              </fieldset>
             </div>
           </GlassCard>
         </div>

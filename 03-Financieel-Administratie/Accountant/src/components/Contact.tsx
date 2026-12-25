@@ -45,13 +45,6 @@ export function Contact() {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Demo form submission
-    alert("Bedankt voor je bericht! We nemen binnen 24 uur contact met je op.");
-    setFormState({ name: "", email: "", phone: "", message: "" });
-  };
-
   return (
     <section 
       id="contact"
@@ -170,7 +163,11 @@ export function Contact() {
                 Vul het formulier in en we nemen binnen 24 uur contact met je op.
               </p>
 
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={(e) => e.preventDefault()}>
+                <p id="demo-form-contact" className="mb-4 text-sm font-medium">
+                  Dit formulier is een voorbeeld en verstuurt niets.
+                </p>
+                <fieldset disabled aria-describedby="demo-form-contact" className="min-w-0 space-y-6 opacity-60">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label htmlFor="name" className="text-caption text-warm-taupe">
@@ -242,6 +239,7 @@ export function Contact() {
                 <p className="text-xs text-warm-taupe/60 text-center">
                   Door dit formulier te versturen ga je akkoord met onze privacyvoorwaarden.
                 </p>
+                </fieldset>
               </form>
             </div>
           </motion.div>

@@ -434,7 +434,9 @@
                 </div>
                 
                 <div class="contact-form-wrapper scroll-reveal" data-delay="300">
-                    <form class="contact-form" id="contactForm">
+                    <form class="contact-form" id="contactForm" onsubmit="return false">
+                        <p id="demo-form-index" style="margin-bottom: 1rem; font-size: var(--text-sm); font-weight: 500;">Dit formulier is een voorbeeld en verstuurt niets.</p>
+                        <fieldset disabled aria-describedby="demo-form-index" style="min-width: 0; margin: 0; padding: 0; border: 0; opacity: 0.6;">
                         <div class="form-group">
                             <label for="name">Naam</label>
                             <input type="text" id="name" name="name" required>
@@ -456,6 +458,7 @@
                             <textarea id="message" name="message" rows="4" required></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary btn-full">Verstuur bericht</button>
+                        </fieldset>
                     </form>
                 </div>
             </div>

@@ -50,6 +50,11 @@ export default function RootLayout({
   return (
     <html lang="nl" className={`${cormorant.variable} ${montserrat.variable}`}>
       <body className="min-h-screen bg-cream text-navy antialiased">
+        <div className="bg-navy-dark [body:has(header.fixed)_&]:pt-[85px] lg:[body:has(header.fixed)_&]:pt-[140px] xl:[body:has(header.fixed)_&]:pt-[85px]">
+          <p id="demo-notice" className="py-4 px-4 sm:px-6 lg:px-8 text-sm sm:text-base sm:text-center font-medium leading-relaxed text-white">
+            Dit is een demowebsite van TechSolutionsUtrecht. Hotel De Gouden Leeuw is hier een voorbeeldnaam. Alle gegevens over dit bedrijf zijn verzonnen. Deze website hoort niet bij een echt bedrijf met die naam.
+          </p>
+        </div>
         {/* Subtle noise texture overlay for premium paper feel */}
         <div 
           className="fixed inset-0 pointer-events-none z-[100] opacity-[0.03]"

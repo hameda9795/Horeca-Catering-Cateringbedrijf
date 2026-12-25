@@ -214,19 +214,24 @@ export default function Concierge() {
             </div>
 
             {/* Input Area (Demo) */}
-            <div className="p-4 bg-cream border-t flex gap-2">
-              <input
-                type="text"
-                placeholder="Typ uw bericht... (DEMO)"
-                disabled
-                className="flex-1 px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm disabled:opacity-50"
-              />
-              <button 
-                disabled
-                className="w-10 h-10 bg-navy text-white rounded-lg flex items-center justify-center disabled:opacity-50"
-              >
-                <Send className="w-4 h-4" />
-              </button>
+            <div role="group" aria-label="Bericht aan de concierge" className="p-4 bg-cream border-t">
+              <p id="demo-form-concierge" className="mb-2 text-sm font-medium">
+                Dit formulier is een voorbeeld en verstuurt niets.
+              </p>
+              <fieldset disabled aria-describedby="demo-form-concierge" className="min-w-0 flex gap-2 opacity-60">
+                <input
+                  type="text"
+                  placeholder="Typ uw bericht... (DEMO)"
+                  disabled
+                  className="flex-1 px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm disabled:opacity-50"
+                />
+                <button
+                  disabled
+                  className="w-10 h-10 bg-navy text-white rounded-lg flex items-center justify-center disabled:opacity-50"
+                >
+                  <Send className="w-4 h-4" />
+                </button>
+              </fieldset>
             </div>
           </motion.div>
 

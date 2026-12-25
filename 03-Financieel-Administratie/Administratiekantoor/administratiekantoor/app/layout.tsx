@@ -19,6 +19,9 @@ export default function RootLayout({
   return (
     <html lang="nl">
       <body className="font-sans antialiased min-h-screen flex flex-col">
+        <p id="demo-notice" className="py-4 px-4 sm:px-6 lg:px-8 text-sm sm:text-base sm:text-center font-medium leading-relaxed bg-[#2C2420] text-[#F5F0E8]">
+          Dit is een demowebsite van TechSolutionsUtrecht. Bureau Dekker is hier een voorbeeldnaam. Alle gegevens over dit bedrijf zijn verzonnen. Deze website hoort niet bij een echt bedrijf met die naam.
+        </p>
         <Header />
         <main className="flex-1">
           {children}

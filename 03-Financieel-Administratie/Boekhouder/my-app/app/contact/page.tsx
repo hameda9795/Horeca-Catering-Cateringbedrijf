@@ -110,7 +110,11 @@ export default function ContactPage() {
                 <h2 className="text-2xl font-bold text-[#1e3a5f] dark:text-white mb-6">
                   Stuur ons een bericht
                 </h2>
-                <form className="space-y-6">
+                <form onSubmit={(e) => e.preventDefault()}>
+                  <p id="demo-form-contact" className="mb-4 text-sm font-medium">
+                    Dit formulier is een voorbeeld en verstuurt niets.
+                  </p>
+                  <fieldset disabled aria-describedby="demo-form-contact" className="min-w-0 space-y-6 opacity-60">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
                       <Label htmlFor="name" className="text-[#1e3a5f] dark:text-white">
@@ -182,6 +186,7 @@ export default function ContactPage() {
                     <Send className="w-4 h-4" />
                     Versturen
                   </MagneticButton>
+                  </fieldset>
                 </form>
               </GlassCard>
             </motion.div>

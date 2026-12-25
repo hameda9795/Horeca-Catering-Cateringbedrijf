@@ -16,24 +16,8 @@ export default function LoginPage() {
     password: "",
     rememberMe: false,
   });
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-    setIsLoading(true);
-
-    // Demo login logic
-    setTimeout(() => {
-      if (formState.email === "demo@example.com" && formState.password === "demo123") {
-        router.push("/dashboard");
-      } else {
-        setError("Ongeldig e-mailadres of wachtwoord. Probeer de demo gegevens.");
-        setIsLoading(false);
-      }
-    }, 1000);
-  };
+  const openDemo = () => router.push("/dashboard");
 
   const fillDemoCredentials = () => {
     setFormState({
@@ -81,15 +65,12 @@ export default function LoginPage() {
                   </button>
                 </div>
 
-                {/* Error Message */}
-                {error && (
-                  <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 mb-6 text-sm">
-                    {error}
-                  </div>
-                )}
-
                 {/* Login Form */}
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={(e) => e.preventDefault()}>
+                  <p id="demo-form-login" className="mb-4 text-sm font-medium">
+                    Dit formulier is een voorbeeld en verstuurt niets.
+                  </p>
+                  <fieldset disabled aria-describedby="demo-form-login" className="min-w-0 space-y-6 opacity-60">
                   <div>
                     <label htmlFor="email" className="block text-sm font-medium text-ink mb-2">
                       E-mailadres
@@ -157,25 +138,22 @@ export default function LoginPage() {
 
                   <button
                     type="submit"
-                    disabled={isLoading}
                     className="btn-brutalist w-full flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    {isLoading ? (
-                      <span className="flex items-center">
-                        <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-cream-50" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                        </svg>
-                        Bezig met inloggen...
-                      </span>
-                    ) : (
                       <>
                         Inloggen
                         <ArrowRight className="ml-2 w-4 h-4" />
                       </>
-                    )}
                   </button>
+                  </fieldset>
                 </form>
+                <button
+                  type="button"
+                  onClick={openDemo}
+                  className="w-full mt-4 py-3 rounded-lg border-2 border-current font-semibold hover:opacity-80 transition-opacity"
+                >
+                  Demo bekijken
+                </button>
 
                 {/* Divider */}
                 <div className="relative my-8">

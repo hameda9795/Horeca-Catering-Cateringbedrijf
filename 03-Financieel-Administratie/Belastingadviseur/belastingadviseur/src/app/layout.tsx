@@ -35,6 +35,11 @@ export default function RootLayout({
   return (
     <html lang="nl" className={`${playfair.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-screen bg-cream-100">
+        <div className="pt-16 md:pt-20 lg:[body:has(aside.fixed)_&]:pl-64">
+          <p id="demo-notice" className="py-4 px-4 sm:px-6 lg:px-8 text-sm sm:text-base sm:text-center font-medium leading-relaxed bg-ink text-cream-50">
+            Dit is een demowebsite van TechSolutionsUtrecht. De Brug Adviseurs is hier een voorbeeldnaam. Alle gegevens over dit bedrijf zijn verzonnen. Deze website hoort niet bij een echt bedrijf met die naam.
+          </p>
+        </div>
         {children}
       </body>
     </html>
